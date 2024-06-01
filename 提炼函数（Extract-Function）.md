@@ -62,3 +62,23 @@ export const withLocalVariables = () => {
 +   data.name = "test1";
 + };
 ```
+
+# 对局部变量再赋值
+
+```diff
+export const changeLocalVariables = () => {
+-  let count = 0
+-  count++
++  const count = changeCount();
+
+  console.log(count);
+
+  return count;
+};
+
++ const changeCount = () => {
++   let result = 0;
++   result++;
++   return result;
++ };
+```
