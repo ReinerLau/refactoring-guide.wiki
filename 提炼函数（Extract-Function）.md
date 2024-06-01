@@ -11,10 +11,17 @@
 
 ```diff
 export const noLocalVariables = () => {
+  const name = "reiner";
+
 +  print();
++  printName();
 
 +  function print() {
     console.log("test");
++  }
+
++  function printName() {
+    console.log(name);
 +  }
 };
 ```
