@@ -25,3 +25,40 @@ export const noLocalVariables = () => {
 +  }
 };
 ```
+
+# 有局部变量
+
+目标函数与源函数同级
+
+只是读取局部变量
+
+```diff
+export const withLocalVariables = () => {
+  const name = "reiner";
+-  console.log(name);
++  printName(name);
+};
+
++ const printName = (name) => {
++  console.log(name);
++ };
+```
+
+局部变量是数据结构（数组、对象）同时对其修改
+
+```diff
+export const withLocalVariables = () => {
+  const data = {
+    name: "test",
+  };
+
+-  data.name = "test1";
++  changeDataName(data);
+
+  return data;
+};
+
++ const changeDataName = (data) => {
++   data.name = "test1";
++ };
+```
